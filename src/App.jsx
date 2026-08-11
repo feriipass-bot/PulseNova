@@ -4,6 +4,7 @@ import Login from "./components/Login"
 import AppLayout from "./components/AppLayout"
 import BottomNav from "./components/BottomNav"
 import MoreMenu from "./components/MoreMenu"
+import BrandMark from "./components/BrandMark"
 
 import { routes } from "./app/routes"
 import { getUser, logout } from "./utils/auth"
@@ -66,80 +67,21 @@ function App() {
 
   if (!started) {
     return (
-      <div
-        dir="rtl"
-        style={{
-          minHeight: "100vh",
-          display: "grid",
-          placeItems: "center",
-          padding: "24px",
-          textAlign: "center",
-          color: "#f8fafc",
-          background:
-            "linear-gradient(145deg, #020617, #0f172a 55%, #083344)"
-        }}
-      >
-        <div
-          style={{
-            width: "100%",
-            maxWidth: "460px",
-            padding: "42px 24px",
-            background: "rgba(15, 23, 42, 0.76)",
-            border: "1px solid rgba(255, 255, 255, 0.1)",
-            borderRadius: "28px",
-            boxShadow: "0 24px 70px rgba(0, 0, 0, 0.35)"
-          }}
-        >
-          <div
-            aria-hidden="true"
-            style={{
-              marginBottom: "16px",
-              fontSize: "58px"
-            }}
-          >
-            🚀
-          </div>
+      <main dir="rtl" className="pn-welcome">
+        <div className="pn-welcome__orb pn-welcome__orb--one" />
+        <div className="pn-welcome__orb pn-welcome__orb--two" />
 
-          <h1
-            style={{
-              margin: "0 0 12px",
-              fontSize: "38px"
-            }}
-          >
-            PulseNova
-          </h1>
-
-          <p
-            style={{
-              margin: "0 0 30px",
-              color: "#cbd5e1",
-              fontSize: "17px"
-            }}
-          >
-            سلامت هوشمند بدن
-          </p>
-
-          <button
-            type="button"
-            onClick={startApp}
-            style={{
-              width: "100%",
-              padding: "14px 20px",
-              color: "#082f49",
-              background:
-                "linear-gradient(135deg, #67e8f9, #22d3ee)",
-              border: "none",
-              borderRadius: "16px",
-              fontSize: "16px",
-              fontWeight: "800",
-              cursor: "pointer",
-              fontFamily: "inherit"
-            }}
-          >
+        <section className="pn-welcome__card">
+          <BrandMark size={72} withName light />
+          <span className="pn-welcome__eyebrow">سلام {oldUser?.name || "دوست من"}</span>
+          <h1>یک نگاه روشن‌تر به سلامت روزانه‌ات.</h1>
+          <p>شاخص‌های مهم بدنت را کنار هم ببین و تصمیم‌های آگاهانه‌تری برای خواب، تمرین و ریکاوری بگیر.</p>
+          <button type="button" onClick={startApp} className="pn-welcome__button">
             ورود به داشبورد
+            <span aria-hidden="true">←</span>
           </button>
-        </div>
-      </div>
+        </section>
+      </main>
     )
   }
 
