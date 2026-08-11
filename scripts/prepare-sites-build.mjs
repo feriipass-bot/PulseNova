@@ -10,7 +10,7 @@ const worker = `export default {
     const acceptsHtml = request.headers.get("accept")?.includes("text/html")
 
     if (response.status === 404 && acceptsHtml) {
-      const fallbackUrl = new URL("/", request.url)
+      const fallbackUrl = new URL("/index.html", request.url)
       return env.ASSETS.fetch(new Request(fallbackUrl, request))
     }
 
