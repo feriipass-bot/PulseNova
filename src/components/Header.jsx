@@ -1,93 +1,34 @@
 import useDevice from "../hooks/useDevice"
 import { getUser } from "../utils/userStorage"
-
+import BrandMark from "./BrandMark"
 
 function Header({ onLogout }) {
-
   const { device } = useDevice()
   const user = getUser() || {}
 
-
   return (
-    <div
-      dir="rtl"
-      style={{
-        background:"white",
-        borderRadius:"18px",
-        padding:"18px 25px",
-        display:"flex",
-        justifyContent:"space-between",
-        alignItems:"center",
-        boxShadow:"0 6px 20px rgba(0,0,0,0.06)",
-        marginBottom:"25px",
-      }}
-    >
+    <header dir="rtl" className="pn-header">
+      <BrandMark size={46} withName />
 
-      <div>
+      <div className="pn-header__account">
+        <span className="pn-header__avatar" aria-hidden="true">
+          {(user.name || "P").slice(0, 1).toUpperCase()}
+        </span>
 
-        <h2
-          style={{
-            margin:0,
-            color:"#16A085"
-          }}
-        >
-          PulseNova
-        </h2>
-
-        <small style={{color:"#6B7280"}}>
-          تحلیل هوشمند سلامت
-        </small>
-
-      </div>
-
-
-
-      <div style={{textAlign:"left"}}>
-
-        <strong>
-          👤 {user.name || "کاربر PulseNova"}
-        </strong>
-
-        <br/>
-
-        <small style={{color:"#6B7280"}}>
-          {user.email || "حساب محلی"}
-        </small>
-
-        <br/>
-
-        <small style={{color:"#6B7280"}}>
-          دستگاه:
-          {" "}
-          {device
-            ? device.name.toUpperCase()
-            : "متصل نیست"}
-        </small>
-
-        {
-          device &&
-          <>
-
-          <br/>
-
-          <small style={{color:"#16A085"}}>
-            وضعیت: {device.status}
+        <span className="pn-header__user">
+          <strong>{user.name || "کاربر PulseNova"}</strong>
+          <small>
+            <i className={`pn-status-dot ${device ? "is-online" : ""}`} />
+            {device ? `${device.name.toUpperCase()} متصل` : "دستگاهی متصل نیست"}
           </small>
+        </span>
 
-          </>
-        }
-
-        <br />
-        <button type="button" onClick={onLogout} style={{ marginTop: 8, border: 0, background: "transparent", color: "#b91c1c", cursor: "pointer" }}>
+        <button type="button" onClick={onLogout} className="pn-logout">
           خروج
         </button>
-
       </div>
-
-
-    </div>
+    </header>
   )
 }
-
 
 export default Header
