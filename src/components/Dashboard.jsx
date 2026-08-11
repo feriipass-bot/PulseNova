@@ -68,12 +68,25 @@ function CoreScore({ title, englishTitle, value, max, label, tone }) {
   )
 }
 
+function DailyMetric({ title, value, unit, tone }) {
+  return (
+    <article className={`pn-daily-metric pn-daily-metric--${tone}`}>
+      <span aria-hidden="true" />
+      <small>{title}</small>
+      <strong>{value}</strong>
+      <i>{unit}</i>
+    </article>
+  )
+}
+
 function Dashboard() {
   const health = getHealth()
   const user = getUser() || {}
   const recovery = health.score ?? health.recovery ?? 78
   const sleep = health.sleep ?? 0
   const strain = Number(Math.min(21, Math.max(0, (health.activity / 10000) * 16.8)).toFixed(1))
+  const steps = health.activity ?? healthData.activity.steps
+  const distance = ((steps * 0.75) / 1000).toLocaleString("fa-IR", { maximumFractionDigits: 1 })
   const recoveryMeta = getRecoveryMeta(recovery)
   const today = new Intl.DateTimeFormat("fa-IR", {
     weekday: "long",
@@ -135,6 +148,23 @@ function Dashboard() {
             label={getStrainLabel(strain)}
             tone="strain"
           />
+        </div>
+      </section>
+
+      <section className="pn-daily-activity">
+        <div className="pn-simple-section-title">
+          <div>
+            <span>حرکت و قلب</span>
+            <h2>فعالیت امروز</h2>
+          </div>
+          <small>خلاصه ساده فعالیت روزانه</small>
+        </div>
+
+        <div className="pn-daily-activity__grid">
+          <DailyMetric title="تعداد قدم‌ها" value={steps.toLocaleString("fa-IR")} unit="قدم" tone="steps" />
+          <DailyMetric title="مسافت طی‌شده" value={distance} unit="کیلومتر" tone="distance" />
+          <DailyMetric title="کالری مصرف‌شده" value={healthData.activity.calories.toLocaleString("fa-IR")} unit="کیلوکالری" tone="calories" />
+          <DailyMetric title="میانگین ضربان قلب" value={healthData.heart.average.toLocaleString("fa-IR")} unit="ضربه در دقیقه" tone="heart" />
         </div>
       </section>
 
