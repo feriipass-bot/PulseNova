@@ -1,55 +1,73 @@
 # PulseNova
 
-اپلیکیشن فارسی پایش سلامت با React 19 و Vite، به‌همراه لایه آماده OAuth برای WHOOP، Fitbit و Garmin.
+داشبورد فارسی و موبایل‌محور برای نمایش ساده اطلاعات WHOOP شامل Recovery، Sleep، Strain، HRV، ضربان قلب و فعالیت‌های ورزشی.
 
-## اجرای رابط کاربری
+نسخه عمومی: [pulsenova-farshad.feriipass.chatgpt.site](https://pulsenova-farshad.feriipass.chatgpt.site)
+
+## اجرا
+
+نیازمندی: Node.js `22.13.0` یا جدیدتر.
 
 ```bash
 npm install
+cp .env.example .env.local
 npm run dev
 ```
 
-## اجرای سرور اتصال‌ها
+سپس `http://localhost:3000` را باز کنید.
 
-1. فایل `.env.example` را با نام `.env` کپی کنید.
-2. Client ID و Client Secret سرویس‌ها را وارد کنید.
-3. سرور را اجرا کنید:
+## اتصال WHOOP
 
-```bash
-npm run server
+در پنل توسعه‌دهندگان WHOOP یک OAuth App بسازید و برای اجرای محلی این callback را ثبت کنید:
+
+```text
+http://localhost:3000/api/whoop/callback
 ```
 
-رابط کاربری به‌طور پیش‌فرض روی `http://localhost:5173` و سرور اتصال روی `http://localhost:8787` اجرا می‌شود. Callbackهایی که باید در پنل توسعه‌دهنده ثبت شوند:
+برای سایت عمومی callback زیر را ثبت کنید:
 
-- `http://localhost:8787/api/oauth/whoop/callback`
-- `http://localhost:8787/api/oauth/fitbit/callback`
-- `http://localhost:8787/api/oauth/garmin/callback`
+```text
+https://pulsenova-farshad.feriipass.chatgpt.site/api/whoop/callback
+```
 
-## نکات اتصال واقعی
+مقادیر زیر را در محیط اجرا قرار دهید:
 
-- Secret و refresh token هرگز نباید در کد React یا localStorage ذخیره شوند. سرور نمونه آن‌ها را فقط در حافظه نگه می‌دارد.
-- برای Production، Map حافظه‌ای داخل `server/index.js` را با دیتابیس رمزنگاری‌شده یا Secret Vault جایگزین کنید و HTTPS اجباری باشد.
-- WHOOP برای دریافت refresh token به scope برابر `offline` نیاز دارد.
-- Fitbit از OAuth 2.0 استفاده می‌کند و Client Secret فقط در سرور باقی می‌ماند.
-- Garmin Health API پس از پذیرش در Garmin Connect Developer Program، endpointها و دسترسی محیط ارزیابی را ارائه می‌کند؛ مقادیر دریافت‌شده را در `.env` وارد کنید.
-- حالت Demo فقط برای تست رابط کاربری است و داده پزشکی واقعی محسوب نمی‌شود.
+```text
+WHOOP_CLIENT_ID
+WHOOP_CLIENT_SECRET
+WHOOP_REDIRECT_URI
+WHOOP_TOKEN_ENCRYPTION_KEY
+```
 
-## بررسی کیفیت
+کلید رمزگذاری باید ۳۲ بایت و base64 باشد:
+
+```bash
+openssl rand -base64 32
+```
+
+هیچ فایل `.env` یا کلید محرمانه‌ای را commit نکنید.
+
+## امنیت و داده
+
+- OAuth Authorization Code همراه با `state` کوتاه‌عمر
+- کوکی نشست `HttpOnly`، `Secure` و `SameSite=Lax`
+- رمزگذاری AES-256-GCM برای access token و refresh token
+- تازه‌سازی خودکار access token
+- حذف توکن‌ها و لغو دسترسی از صفحه اتصال دستگاه
+- ذخیره‌سازی پایدار با Cloudflare D1 و Drizzle
+- نمایش `—` برای قدم‌های واقعی WHOOP؛ API عمومی WHOOP قدم روزانه ارائه نمی‌کند
+
+## کنترل کیفیت
 
 ```bash
 npm run lint
-npm run build
+npx tsc --noEmit
+npm test
 ```
-
-هر دو دستور باید بدون خطا تمام شوند.
 
 ## ساختار مهم
 
-- `src/services/integrations.js`: رابط یکپارچه اتصال، قطع اتصال و Sync
-- `server/index.js`: OAuth callback، token exchange، refresh و proxy امن
-- `src/app/routes.jsx`: فهرست صفحات برنامه
-- `.env.example`: متغیرهای لازم اتصال سرویس‌ها
-
-## حریم خصوصی
-
-PulseNova فعلاً یک MVP آموزشی است. پیش از استفاده عمومی از داده‌های سلامت، سیاست حریم خصوصی، حذف حساب و داده، رضایت کاربر، ثبت رخداد امنیتی، رمزنگاری پایگاه داده و الزامات قانونی محل فعالیت باید تکمیل شوند.
+- `app/api/whoop/`: مسیرهای OAuth، وضعیت، داده و قطع اتصال
+- `lib/whoop.ts`: منطق امن WHOOP و تبدیل داده داشبورد
+- `db/schema.ts`: جدول‌های اتصال و stateهای OAuth
+- `src/`: رابط فارسی PulseNova

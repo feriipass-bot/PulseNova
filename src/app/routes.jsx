@@ -23,6 +23,7 @@ import HealthStatus from "../components/HealthStatus"
 
 import SyncCenter from "../components/SyncCenter"
 import Settings from "../components/Settings"
+import Privacy from "../components/Privacy"
 
 
 export const routes = {
@@ -62,6 +63,8 @@ export const routes = {
   sync: <SyncCenter />,
 
   settings: <Settings />,
+
+  privacy: <Privacy />,
 
   profile: <ProfilePage />
 

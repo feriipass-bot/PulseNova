@@ -1,24 +1,40 @@
-import { useState } from "react"
-import { getIntegrationState, PROVIDERS, syncProvider } from "../services/integrations"
+import { useEffect, useState } from "react"
+import { getWhoopData, getWhoopStatus } from "../services/integrations"
 
 function SyncCenter() {
-  const [connections, setConnections] = useState(getIntegrationState)
+  const [status, setStatus] = useState(null)
+  const [lastSync, setLastSync] = useState(null)
   const [message, setMessage] = useState("")
-  const ids = Object.keys(connections)
+  const [busy, setBusy] = useState(true)
 
-  async function syncAll() {
-    setMessage("در حال همگام‌سازی…")
-    const results = await Promise.allSettled(ids.map(syncProvider))
-    setConnections(getIntegrationState())
-    const failures = results.filter((result) => result.status === "rejected").length
-    setMessage(failures ? `${failures} سرویس همگام نشد.` : "همه سرویس‌ها همگام شدند.")
+  useEffect(() => {
+    getWhoopStatus().then(setStatus).catch((error) => setMessage(error.message)).finally(() => setBusy(false))
+  }, [])
+
+  async function sync() {
+    setBusy(true)
+    setMessage("در حال دریافت تازه‌ترین اطلاعات…")
+    try {
+      const data = await getWhoopData()
+      setLastSync(data.syncedAt)
+      setMessage("اطلاعات ووپ با موفقیت دریافت شد.")
+    } catch (error) {
+      setMessage(error.message)
+    } finally {
+      setBusy(false)
+    }
   }
 
   return (
     <section dir="rtl" style={{ background: "white", padding: 30, borderRadius: 20, boxShadow: "0 8px 25px rgba(0,0,0,.08)" }}>
-      <h1>🔄 مرکز همگام‌سازی</h1>
-      {ids.length === 0 ? <p>هنوز سرویسی متصل نشده است.</p> : ids.map((id) => <div key={id} style={{ background: "#f8fafc", padding: 16, borderRadius: 12, marginTop: 10 }}><strong>{PROVIDERS[id]?.name || id}</strong><span style={{ marginRight: 12 }}>{connections[id].lastSync ? `آخرین Sync: ${new Date(connections[id].lastSync).toLocaleString("fa-IR")}` : "آماده همگام‌سازی"}</span></div>)}
-      <button type="button" disabled={!ids.length} onClick={syncAll} style={{ marginTop: 20, border: 0, padding: "12px 20px", borderRadius: 12, background: ids.length ? "#0f766e" : "#94a3b8", color: "white", cursor: ids.length ? "pointer" : "not-allowed", fontFamily: "inherit" }}>همگام‌سازی همه</button>
+      <h1>مرکز دریافت اطلاعات</h1>
+      <p style={{ color: "#64748b", lineHeight: 1.9 }}>اطلاعات PulseNova مستقیماً از حساب WHOOP متصل‌شده دریافت می‌شود.</p>
+      <div style={{ background: status?.connected ? "#ecfdf5" : "#f8fafc", padding: 18, borderRadius: 14, marginTop: 16, border: `1px solid ${status?.connected ? "#a7f3d0" : "#e2e8f0"}` }}>
+        <strong>WHOOP</strong>
+        <span style={{ display: "block", marginTop: 6, color: "#64748b" }}>{busy && !status ? "در حال بررسی…" : status?.connected ? "متصل و آماده دریافت" : "هنوز متصل نشده است"}</span>
+        {lastSync && <small style={{ display: "block", marginTop: 6 }}>آخرین دریافت: {new Date(lastSync).toLocaleString("fa-IR")}</small>}
+      </div>
+      <button type="button" disabled={busy || !status?.connected} onClick={sync} style={{ marginTop: 20, border: 0, padding: "12px 20px", borderRadius: 12, background: status?.connected ? "#0f766e" : "#94a3b8", color: "white", cursor: status?.connected ? "pointer" : "not-allowed", fontFamily: "inherit", fontWeight: 800 }}>{busy && status ? "در حال دریافت…" : "دریافت اطلاعات تازه"}</button>
       {message && <p role="status">{message}</p>}
     </section>
   )

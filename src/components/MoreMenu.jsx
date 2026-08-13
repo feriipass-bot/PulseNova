@@ -106,6 +106,12 @@ const menuSections = [
         label: "تنظیمات",
         description: "تنظیمات برنامه و حساب کاربری",
         icon: "⚙️"
+      },
+      {
+        key: "privacy",
+        label: "حریم خصوصی",
+        description: "نحوه استفاده و حذف داده‌های سلامت",
+        icon: "🔒"
       }
     ]
   }
