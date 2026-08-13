@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn-Variable.woff2") format("woff2-variations");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
   --pn-ink: #10243e;
   --pn-muted: #66758b;
@@ -10,10 +18,11 @@
   --pn-violet: #6d5ce7;
   --pn-danger: #c24150;
   --pn-shadow: 0 20px 60px rgba(22, 48, 76, 0.1);
-  --pn-font: Vazirmatn, IRANSans, "Segoe UI", Tahoma, Arial, sans-serif;
+  --pn-font: "Vazirmatn", IRANSans, "Segoe UI", Tahoma, Arial, sans-serif;
   color: var(--pn-ink);
   background: var(--pn-canvas);
   font-family: var(--pn-font);
+  font-feature-settings: "ss01" 1, "tnum" 1;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
