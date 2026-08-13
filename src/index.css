@@ -649,6 +649,23 @@ h3 {
   font-weight: 750;
 }
 
+.pn-demo-badge.is-live {
+  color: #087e6d !important;
+  border-color: #b8e9df;
+  background: #e9f8f4;
+}
+
+.pn-dashboard-notice {
+  margin: 0;
+  padding: 10px 13px;
+  border: 1px solid #fde68a;
+  border-radius: 13px;
+  color: #854d0e;
+  background: #fffbeb;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
 .pn-readiness {
   position: relative;
   display: grid;
@@ -1925,5 +1942,202 @@ h3 {
 
   .pn-daily-activity__grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Secure integrations */
+.pn-connect-page,
+.pn-policy {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.pn-connect-page__header {
+  margin-bottom: 18px;
+}
+
+.pn-connect-page__header > span,
+.pn-policy > span {
+  color: #0f8d7d;
+  font-size: 11px;
+  font-weight: 850;
+}
+
+.pn-connect-page__header h1,
+.pn-policy h1 {
+  margin: 5px 0 7px;
+  color: var(--pn-ink);
+  font-size: clamp(25px, 6vw, 36px);
+}
+
+.pn-connect-page__header p,
+.pn-policy p {
+  margin: 0;
+  color: #68798d;
+  font-size: 12px;
+  line-height: 1.95;
+}
+
+.pn-provider-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #dfe7ee;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 36px rgba(25, 55, 82, 0.07);
+}
+
+.pn-provider-card--primary {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.12);
+  background: linear-gradient(145deg, #0a2632, #10474a);
+  box-shadow: 0 20px 56px rgba(9, 50, 58, 0.2);
+}
+
+.pn-provider-card--primary.is-connected {
+  background: linear-gradient(145deg, #083c3b, #0a6156);
+}
+
+.pn-provider-card__mark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  color: #fff;
+  background: linear-gradient(145deg, #16b89d, #58e1c9);
+  font-size: 17px;
+  font-weight: 950;
+}
+
+.pn-provider-card__copy {
+  min-width: 0;
+}
+
+.pn-provider-card__copy small {
+  color: #8394a6;
+  font-size: 9px;
+}
+
+.pn-provider-card--primary .pn-provider-card__copy small,
+.pn-provider-card--primary .pn-provider-card__copy p {
+  color: #b9d3d4;
+}
+
+.pn-provider-card--primary .pn-provider-card__copy h2 {
+  color: #fff;
+}
+
+.pn-provider-card__copy h2 {
+  margin: 2px 0;
+  font-size: 20px;
+}
+
+.pn-provider-card__copy p {
+  margin: 0;
+  color: #718196;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.pn-provider-card__copy .pn-provider-card__warning {
+  margin-top: 7px;
+  color: #fde68a;
+}
+
+.pn-provider-card__actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.pn-coming-providers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 13px;
+}
+
+.pn-provider-card.is-disabled {
+  grid-template-columns: auto minmax(0, 1fr);
+  opacity: 0.72;
+}
+
+.pn-provider-card.is-disabled .pn-provider-card__mark {
+  color: #718196;
+  background: #edf1f4;
+}
+
+.pn-connect-page__privacy,
+.pn-connect-page__message {
+  margin: 13px 0 0;
+  padding: 12px 14px;
+  border-radius: 13px;
+  color: #64748b;
+  background: rgba(255, 255, 255, 0.75);
+  font-size: 10px;
+  line-height: 1.85;
+}
+
+.pn-connect-page__message {
+  color: #155e75;
+  background: #ecfeff;
+}
+
+.pn-policy {
+  padding: 24px;
+  border: 1px solid #dfe7ee;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 14px 45px rgba(25, 55, 82, 0.07);
+}
+
+.pn-policy h2 {
+  margin: 24px 0 6px;
+  color: var(--pn-ink);
+  font-size: 16px;
+}
+
+.pn-policy a {
+  display: inline-block;
+  margin-top: 14px;
+  color: #087e6d;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.pn-policy > small {
+  display: block;
+  margin-top: 24px;
+  color: #94a3b8;
+  font-size: 9px;
+}
+
+@media (max-width: 620px) {
+  .pn-provider-card {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .pn-provider-card__actions {
+    grid-column: 1 / -1;
+    justify-content: stretch;
+  }
+
+  .pn-provider-card__actions button {
+    flex: 1;
+  }
+
+  .pn-coming-providers {
+    grid-template-columns: 1fr;
+  }
+
+  .pn-policy {
+    padding: 19px;
+    border-radius: 20px;
   }
 }
